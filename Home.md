@@ -6,6 +6,15 @@ instead of manually injecting IViewLocator/IHtmlLocalizer or IStringLocalizer in
 
 ## Usage
 
+First you must include the necessary `addTagHelper` methods in a view file,
+either in a common `_ViewImports.cshtml` file or in each View making use of the localize tag helpers.
+To include the tag helpers in a view add the following:
+```
+@addTagHelper *, Localization.AspNetCore.TagHelpers
+```
+We also recommend adding a using statement for the `Localization.AspNetCore.TagHelpers` namespace
+as that it where all tag helpers and theirs options are located.
+
 This library provides the following tag helpers to use:
 
 * To localize content you can use the two following tags/attributes
@@ -13,3 +22,16 @@ This library provides the following tag helpers to use:
   * [[Localize using Attribute]] tag helper
 * To localize attribute you can use the following
   * [[Localizing attributes]]
+
+## Setting Global Options
+To override the default options you can add the following to `Startup.cs` in the `ConfigureServices` method:
+
+```cs
+services.Configure<LocalizeTagHelperOptions>(options =>
+{
+  options.NewLineHandling = NewLineHandling.Unix;
+  options.TrimWhitespace  = false;
+});
+```
+
+Currently only New line handling and white space trimming is possible to be globally overridden.
