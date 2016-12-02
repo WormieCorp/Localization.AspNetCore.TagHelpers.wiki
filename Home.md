@@ -23,6 +23,24 @@ This library provides the following tag helpers to use:
 * To localize attribute you can use the following
   * [[Localizing attributes]]
 
+We have also provided means to add parameters to the localized content (not supported when localizing attributes).
+To do this you may use the following:
+```html
+<localize>
+  <parameter>First param</parameter>
+  <parameter localize>Second parameter will be localized first</parameter>
+  My {0} is not localized, but the {1} before this text is localized.
+</localize>
+```
+This can also be used with the `localize` attribute e.g.
+```html
+<span localize>
+  <parameter>First param</parameter>
+  <parameter localize>Second parameter will be localized first</parameter>
+  My {0} is not localized, but the {1} before this text is localized.
+</span>
+```
+
 ## Setting Global Options
 To override the default options you can add the following to `Startup.cs` in the `ConfigureServices` method:
 
