@@ -23,7 +23,7 @@ This will be passed as it's typed to the underlying [IHtmlLocalizer](https://doc
 
 **Option 2**
 ```html
-<localize resource-type="@MyClassName">Text to localize</localize>
+<localize resource-type="@typeof(MyClassName)">Text to localize</localize>
 ```
 You can use the `resource-type` attribute to pass a class type which will be resolved by the underlying Resource Localizer.
 
