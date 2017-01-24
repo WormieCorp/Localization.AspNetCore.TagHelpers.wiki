@@ -56,7 +56,7 @@ You can use the `trimlines` if you have the need to trim each line for its begin
 This defaults to `false` as its not recommended to use if not necessary.
 *NOTE: This overrides the previously mentioned `trim` attribute if it is set to `true`.
 
-### Handlines line endings
+### Handling line endings
 ```html
 <localize newline="NewLineHandling.Auto">
 Text to 
