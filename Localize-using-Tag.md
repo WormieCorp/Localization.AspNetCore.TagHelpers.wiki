@@ -45,7 +45,7 @@ You can use the `trim` attribute to enable or disable trimming of whitespace at 
 the content. This defaults to `true`.
 *NOTE: If the attribute `trimlines` is used, this attribute is ignored*
 
-** Option 2**
+**Option 2**
 ```html
 <localize trimlines="true">
 Multiline text
