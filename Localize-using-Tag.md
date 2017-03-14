@@ -72,3 +72,14 @@ Possible values are as following:
 `NewLineHandling.Windows`: this will convert all line endings to CRLF (`\r\n`)  
 `NewLineHandling.Unix`:    this will convert all line endings to LF (`\n`)  
 `NewLineHandling.None`:    This will keep the line endings as they are.  
+
+### Reuse an already inject IHtmlLocalizer/IViewLocalizer (v0.3.0+)
+
+If you're already have injected a html/view localizer into the current view, you may reuse that localizer by passing it every call to the localize tag helper.
+```html
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer loc;
+
+<localize localizer="@loc">
+Text to localize
+</localize>
+```
